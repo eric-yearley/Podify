@@ -1,0 +1,236 @@
+{# Solo Explainer Script Template #}
+{# Variables: topic, key_points, host_name, duration_minutes, tone, audience #}
+
+{# ============================================================================ #}
+{# HOOK (Approximately 30 seconds) #}
+{# ============================================================================ #}
+
+[HOOK]
+
+{{ host_name }}:
+{% if tone == "Casual" %}
+Hey there! Ever wondered about {{ topic }}? Well, you're in the right place, because today we're going to break it all down in a way that actually makes sense.
+{% elif tone == "Educational" %}
+Today, we're exploring a fascinating topic that affects us all: {{ topic }}. By the end of this episode, you'll have a comprehensive understanding of this subject and practical insights you can apply.
+{% elif tone == "Professional" %}
+Welcome. Today's topic is {{ topic }}. This is essential knowledge for {{ audience | default("professionals in this field") }}, and I'll be providing you with a thorough analysis.
+{% else %}
+What if I told you that {{ topic }} could change the way you think about things? Today, we're diving deep into this subject, and I promise you'll walk away with valuable insights.
+{% endif %}
+
+{# ============================================================================ #}
+{# INTRODUCTION (Approximately 1-2 minutes) #}
+{# ============================================================================ #}
+
+[INTRODUCTION]
+
+{{ host_name }}:
+{% if tone == "Casual" %}
+What's up everyone! I'm {{ host_name }}, and welcome back to the show. Today we've got about {{ duration_minutes }} minutes to spend together, and we're going to cover something I'm really excited about: {{ topic }}.
+
+Now, whether you're a complete beginner or you've got some experience with this, I think there's something here for everyone. So grab your coffee, settle in, and let's get into it.
+{% elif tone == "Educational" %}
+Hello and welcome. I'm {{ host_name }}, and in today's {{ duration_minutes }}-minute episode, we'll be examining {{ topic }} from multiple angles.
+
+This topic is particularly relevant for {{ audience | default("anyone looking to expand their knowledge") }}. We'll cover the fundamentals, explore the nuances, and discuss practical applications you can use immediately.
+
+Let me give you a roadmap of what we'll cover today:
+{% for point in key_points %}
+- {{ point }}
+{% endfor %}
+{% elif tone == "Professional" %}
+I'm {{ host_name }}, and this is your {{ duration_minutes }}-minute briefing on {{ topic }}.
+
+Our target audience today is {{ audience | default("industry professionals") }} who need a clear, actionable understanding of this subject.
+
+Here's our agenda:
+{% for point in key_points %}
+- {{ point }}
+{% endfor %}
+
+Let's begin.
+{% else %}
+Hi everyone, I'm {{ host_name }}. Welcome to today's episode where we're spending {{ duration_minutes }} minutes on {{ topic }}.
+
+If you're part of {{ audience | default("our community") }}, this is definitely content you'll want to pay attention to. We've got some key areas to cover:
+{% for point in key_points %}
+- {{ point }}
+{% endfor %}
+
+Let's dive in.
+{% endif %}
+
+{# ============================================================================ #}
+{# MAIN SECTIONS (3-5 key points) #}
+{# ============================================================================ #}
+
+{% for point in key_points %}
+[SECTION {{ loop.index }}: {{ point | upper }}]
+
+{{ host_name }}:
+{% if loop.index == 1 %}
+{% if tone == "Casual" %}
+Alright, let's start with {{ point }}. This is where a lot of people get confused, so I want to make sure we really nail this down.
+
+So here's the deal... {{ point }} is actually more straightforward than you might think. Let me explain.
+
+[Content about {{ point }} goes here - explain the concept, give examples, and relate it to the audience's experience]
+
+The key takeaway here is that understanding {{ point }} gives you a solid foundation for everything else we're going to discuss.
+{% elif tone == "Educational" %}
+Let's begin with our first key topic: {{ point }}.
+
+To understand this properly, we need to establish some foundational concepts. {{ point }} refers to [definition/explanation].
+
+Research shows that [relevant statistics or studies]. This matters because [significance].
+
+For example, consider [practical example]. This illustrates how {{ point }} works in practice.
+
+Key takeaway: [Summary of main insight about {{ point }}].
+{% else %}
+Our first topic is {{ point }}.
+
+Let me provide you with a clear explanation of what this means and why it matters.
+
+[Detailed content about {{ point }}]
+
+The practical implication here is [application/relevance to audience].
+{% endif %}
+{% elif loop.index == loop.length %}
+{% if tone == "Casual" %}
+Okay, last but definitely not least, let's talk about {{ point }}.
+
+This is actually my favorite part because it ties everything together. Remember when we talked about {{ key_points[0] }}? Well, {{ point }} is where all of that really comes into play.
+
+[Content about {{ point }}]
+
+And honestly, this is the thing that separates people who just know about {{ topic }} from people who really get it.
+{% elif tone == "Educational" %}
+Our final section covers {{ point }}, which synthesizes many of the concepts we've discussed.
+
+This is particularly important because [reasoning]. When we combine our understanding of {{ key_points[0] }} with {{ point }}, we get a complete picture of {{ topic }}.
+
+[Detailed content about {{ point }}]
+
+In summary, {{ point }} represents [key insight or conclusion].
+{% else %}
+Finally, we come to {{ point }}.
+
+This section is crucial because it integrates all the elements we've discussed so far.
+
+[Detailed content about {{ point }}]
+
+The bottom line: [key takeaway].
+{% endif %}
+{% else %}
+{% if tone == "Casual" %}
+Now let's move on to {{ point }}. This is where things get really interesting.
+
+You might be thinking, "How does this connect to what we just talked about?" Great question. Here's the connection...
+
+[Content about {{ point }} with examples and anecdotes]
+
+Pretty cool, right? This is one of those things that once you see it, you can't unsee it.
+{% elif tone == "Educational" %}
+Moving on to our {{ loop.index | ordinal | default("next") }} topic: {{ point }}.
+
+Building on what we've established, {{ point }} represents [explanation of the concept].
+
+There are several important aspects to consider:
+1. [First aspect]
+2. [Second aspect]
+3. [Third aspect]
+
+Let me illustrate this with an example: [concrete example].
+
+This connects to our earlier discussion of {{ key_points[loop.index0 - 1] | default("previous topics") }} because [connection].
+{% else %}
+Next, let's examine {{ point }}.
+
+This concept builds upon [previous point reference] and extends our understanding in important ways.
+
+[Detailed content about {{ point }}]
+
+The key insight here is [main takeaway].
+{% endif %}
+{% endif %}
+
+{% endfor %}
+
+{# ============================================================================ #}
+{# SUMMARY (Approximately 1-2 minutes) #}
+{# ============================================================================ #}
+
+[SUMMARY]
+
+{{ host_name }}:
+{% if tone == "Casual" %}
+Alright, let's bring this all together. We've covered a lot of ground today on {{ topic }}, so let me give you a quick recap.
+
+{% for point in key_points %}
+{% if loop.index == 1 %}
+First, we talked about {{ point }} and why it's the foundation of everything else.
+{% elif loop.index == loop.length %}
+And finally, we wrapped up with {{ point }}, which really ties the whole picture together.
+{% else %}
+Then we explored {{ point }} and how it connects to the bigger picture.
+{% endif %}
+{% endfor %}
+
+The big takeaway here is that {{ topic }} isn't as complicated as it might seem at first. Once you understand these core concepts, you'll be able to [application/benefit].
+{% elif tone == "Educational" %}
+Let's summarize what we've learned today about {{ topic }}.
+
+We've covered {{ key_points | length }} essential areas:
+
+{% for point in key_points %}
+{{ loop.index }}. {{ point }}: [Brief summary of key insight]
+{% endfor %}
+
+The interconnection between these elements demonstrates that {{ topic }} is a multifaceted subject with practical applications for {{ audience | default("learners at all levels") }}.
+
+Remember, the goal isn't just to understand these concepts in isolation, but to see how they work together to create a comprehensive framework.
+{% else %}
+To summarize today's discussion on {{ topic }}:
+
+{% for point in key_points %}
+- {{ point }}: [Key insight]
+{% endfor %}
+
+These elements combine to give you a complete understanding of {{ topic }} and its practical applications.
+{% endif %}
+
+{# ============================================================================ #}
+{# OUTRO (Approximately 30 seconds) #}
+{# ============================================================================ #}
+
+[OUTRO]
+
+{{ host_name }}:
+{% if tone == "Casual" %}
+And that's a wrap on today's episode! Thanks so much for hanging out with me and learning about {{ topic }}.
+
+If you found this helpful, I'd really appreciate it if you hit that subscribe button and maybe leave a review. It helps other people find the show.
+
+Got questions? Drop them in the comments or send me a message. I love hearing from you all.
+
+Until next time, I'm {{ host_name }}, and I'll catch you in the next one. Take care!
+{% elif tone == "Educational" %}
+Thank you for joining me for this exploration of {{ topic }}. I hope this {{ duration_minutes }}-minute deep dive has provided you with valuable insights and practical knowledge.
+
+For further learning, I recommend exploring [additional resources]. You can find links in the show notes.
+
+If you're part of {{ audience | default("our learning community") }}, please consider subscribing and sharing this with others who might benefit.
+
+I'm {{ host_name }}, and I look forward to our next learning journey together.
+{% else %}
+Thank you for listening to today's episode on {{ topic }}.
+
+If you found this valuable, please subscribe and leave a review. For more resources and information, check the show notes.
+
+I'm {{ host_name }}. Until next time.
+{% endif %}
+
+{# ============================================================================ #}
+{# END OF SCRIPT #}
+{# ============================================================================ #}

@@ -1,0 +1,204 @@
+{# Conversation/Co-host Script Template #}
+{# Variables: topic, host1_name, host2_name, talking_points, duration_minutes #}
+
+{# ============================================================================ #}
+{# BANTER INTRO (Approximately 2-3 minutes) #}
+{# ============================================================================ #}
+
+[BANTER INTRO]
+
+{{ host1_name }}:
+Hey everyone, welcome back to the show! I'm {{ host1_name }}, and as always, I'm here with my co-host...
+
+{{ host2_name }}:
+{{ host2_name }}! Good to be back. How's it going, {{ host1_name }}?
+
+{{ host1_name }}:
+I'm doing great, actually. I've been really looking forward to today's episode because we're tackling something that I know we both have strong opinions about.
+
+{{ host2_name }}:
+Oh yeah? What's on the agenda today?
+
+{{ host1_name }}:
+Today we're diving into {{ topic }}. And I have a feeling we might not agree on everything, which should make for an interesting conversation.
+
+{{ host2_name }}:
+Ha! When do we ever fully agree on anything? That's what makes this fun. But seriously, {{ topic }} is something I've been thinking about a lot lately.
+
+{{ host1_name }}:
+Same here. So listeners, buckle up. We've got about {{ duration_minutes }} minutes of discussion ahead, and we're going to cover a lot of ground.
+
+{{ host2_name }}:
+Let's jump in!
+
+{# ============================================================================ #}
+{# DISCUSSION POINTS (Main conversation content) #}
+{# ============================================================================ #}
+
+{% for point in talking_points %}
+[DISCUSSION POINT {{ loop.index }}: {{ point | upper }}]
+
+{% if loop.index == 1 %}
+{{ host1_name }}:
+Alright, so let's start with {{ point }}. I'll kick things off with my take.
+
+[{{ host1_name }} shares their perspective on {{ point }}]
+
+The way I see it, [PERSPECTIVE A]. What do you think, {{ host2_name }}?
+
+{{ host2_name }}:
+Hmm, that's interesting. I actually see it a bit differently. My take is [PERSPECTIVE B].
+
+But I do think you make a good point about [AREA OF AGREEMENT]. Where I differ is [AREA OF DIFFERENCE].
+
+{{ host1_name }}:
+Fair enough. Let me push back a little on that, though. [COUNTER-ARGUMENT OR CLARIFICATION]
+
+{{ host2_name }}:
+Okay, I can see that angle. But consider this: [ADDITIONAL PERSPECTIVE]
+
+{{ host1_name }}:
+You know what, that's actually a really good point. I hadn't thought about it that way.
+
+{% elif loop.index == talking_points | length %}
+{{ host2_name }}:
+Okay, last topic, and it's a big one: {{ point }}.
+
+{{ host1_name }}:
+This is where things get really interesting. So here's my take...
+
+[{{ host1_name }} shares their perspective on {{ point }}]
+
+{{ host2_name }}:
+I knew you were going to say that! And here's why I think that's [AGREEMENT/DISAGREEMENT]:
+
+[{{ host2_name }} shares their perspective]
+
+{{ host1_name }}:
+So if I'm understanding you correctly, you're saying [SUMMARY OF {{ host2_name }}'s POINT]. Is that right?
+
+{{ host2_name }}:
+Exactly. And the reason I feel strongly about this is [REASONING].
+
+{{ host1_name }}:
+Okay, I can respect that. I think ultimately we're [AGREEMENT/COMPROMISE]. Would you agree?
+
+{{ host2_name }}:
+Yeah, I think that's a fair way to put it. We approach it from different angles, but we end up in a similar place.
+
+{% else %}
+{% if loop.index % 2 == 0 %}
+{{ host2_name }}:
+{% else %}
+{{ host1_name }}:
+{% endif %}
+Moving on to {{ point }}. This is one I've been wanting to discuss because [REASON FOR INTEREST].
+
+{% if loop.index % 2 == 0 %}
+{{ host1_name }}:
+{% else %}
+{{ host2_name }}:
+{% endif %}
+Oh, totally. I was just reading about this the other day, and [RELEVANT OBSERVATION OR FACT].
+
+{% if loop.index % 2 == 0 %}
+{{ host2_name }}:
+{% else %}
+{{ host1_name }}:
+{% endif %}
+Right, and that connects to what you said earlier about {{ talking_points[loop.index0 - 1] }}. The way I see it, [PERSPECTIVE].
+
+{% if loop.index % 2 == 0 %}
+{{ host1_name }}:
+{% else %}
+{{ host2_name }}:
+{% endif %}
+I mostly agree, but I'd add [ADDITIONAL PERSPECTIVE OR NUANCE].
+
+{% if loop.index % 2 == 0 %}
+{{ host2_name }}:
+{% else %}
+{{ host1_name }}:
+{% endif %}
+That's a good point. So where do we land on this? Are we on the same page or do we have some disagreement?
+
+{% if loop.index % 2 == 0 %}
+{{ host1_name }}:
+{% else %}
+{{ host2_name }}:
+{% endif %}
+I'd say we're about [PERCENTAGE]% aligned. The main difference is [KEY DIFFERENCE].
+
+{% endif %}
+
+{% endfor %}
+
+{# ============================================================================ #}
+{# DEBATE/AGREE SECTION (Synthesizing perspectives) #}
+{# ============================================================================ #}
+
+[DEBATE / AGREEMENT SYNTHESIS]
+
+{{ host1_name }}:
+Alright, so we've covered a lot about {{ topic }}. Let's take a step back. Where do we actually agree?
+
+{{ host2_name }}:
+Well, I think we both agree that [AREA OF CLEAR AGREEMENT]. That seems pretty fundamental.
+
+{{ host1_name }}:
+Absolutely. And I think we also see eye to eye on [ANOTHER AREA OF AGREEMENT].
+
+{{ host2_name }}:
+True. Now, where do we diverge? I think the main point of contention is [AREA OF DISAGREEMENT].
+
+{{ host1_name }}:
+Yeah, that's fair. I tend to think [HOST1's POSITION], while you're more in the camp of [HOST2's POSITION].
+
+{{ host2_name }}:
+And honestly, I think that's okay. It's not like there's one right answer to this stuff. Different perspectives can both be valid.
+
+{{ host1_name }}:
+Exactly. And that's kind of the point of having these conversations, right? To explore different angles.
+
+{{ host2_name }}:
+For sure. Listeners, we'd love to hear where you land on this. Are you Team {{ host1_name }} or Team {{ host2_name }}? Let us know!
+
+{# ============================================================================ #}
+{# CONCLUSION (Approximately 2-3 minutes) #}
+{# ============================================================================ #}
+
+[CONCLUSION]
+
+{{ host1_name }}:
+Alright, let's bring this home. {{ host2_name }}, any final thoughts on {{ topic }}?
+
+{{ host2_name }}:
+Yeah, I think the main takeaway for me is [KEY INSIGHT OR SUMMARY]. And I'd encourage everyone listening to [CALL TO ACTION OR RECOMMENDATION].
+
+{{ host1_name }}:
+Well said. For me, it comes down to [HOST1's FINAL THOUGHT]. This is a topic we could probably talk about for hours, but I think we've covered the essentials.
+
+{{ host2_name }}:
+Agreed. And hey, if you all want us to do a part two on this, let us know in the comments.
+
+{{ host1_name }}:
+Good call. Alright everyone, that wraps up today's episode on {{ topic }}. Thanks so much for listening.
+
+{{ host2_name }}:
+If you enjoyed this conversation, please subscribe and leave us a review. It really helps us out and lets us know what topics you want to hear more about.
+
+{{ host1_name }}:
+You can find us on [SOCIAL MEDIA PLATFORMS], and all the links and resources mentioned today are in the show notes.
+
+{{ host2_name }}:
+I'm {{ host2_name }}...
+
+{{ host1_name }}:
+And I'm {{ host1_name }}. We'll catch you all in the next episode!
+
+{{ host2_name }}:
+Later, everyone!
+
+{# ============================================================================ #}
+{# END OF SCRIPT #}
+{# ============================================================================ #}

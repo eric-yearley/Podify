@@ -1,0 +1,151 @@
+{# News Brief Script Template #}
+{# Variables: headlines, anchor_name, date, stories #}
+
+{# ============================================================================ #}
+{# HEADLINES INTRO (Approximately 30 seconds - 1 minute) #}
+{# ============================================================================ #}
+
+[HEADLINES INTRO]
+
+{{ anchor_name }}:
+{% if date %}
+Good {{ "morning" if true else "day" }}, this is {{ anchor_name }} with your news brief for {{ date }}.
+{% else %}
+Good day, I'm {{ anchor_name }} with your news brief.
+{% endif %}
+
+Here are today's top stories:
+
+{% for headline in headlines %}
+{% if loop.index == 1 %}
+Our lead story: {{ headline }}
+{% elif loop.index == headlines | length %}
+And finally: {{ headline }}
+{% else %}
+{{ headline }}
+{% endif %}
+{% endfor %}
+
+Now, let's get into the details.
+
+{# ============================================================================ #}
+{# STORY SEGMENTS (Main news content) #}
+{# ============================================================================ #}
+
+{% for story in stories %}
+[STORY {{ loop.index }}{% if story.category %}: {{ story.category | upper }}{% endif %}]
+
+{{ anchor_name }}:
+{% if loop.index == 1 %}
+{# Lead Story - Gets the most attention #}
+{{ story.headline | default(headlines[0]) }}.
+
+{{ story.body | default("[DETAILED COVERAGE OF THE LEAD STORY - This is the main story of the day and should receive the most comprehensive coverage. Include who, what, when, where, why, and how.]") }}
+
+{% if story.quote %}
+{{ story.quote_attribution | default("A spokesperson") }} stated: "{{ story.quote }}"
+{% else %}
+[RELEVANT QUOTE FROM KEY SOURCE]
+{% endif %}
+
+{% if story.impact %}
+{{ story.impact }}
+{% else %}
+The implications of this development are significant. [ANALYSIS OF IMPACT]
+{% endif %}
+
+{% elif loop.index == stories | length %}
+{# Final Story - Often lighter or forward-looking #}
+{% if story.headline %}
+{{ story.headline }}.
+{% elif loop.index <= headlines | length %}
+{{ headlines[loop.index - 1] }}.
+{% else %}
+In our final story today.
+{% endif %}
+
+{{ story.body | default("[FINAL STORY CONTENT - This is often a lighter story, a forward-looking piece, or something to end on a positive note.]") }}
+
+{% if story.quote %}
+"{{ story.quote }}" - {{ story.quote_attribution | default("") }}
+{% endif %}
+
+{% else %}
+{# Middle Stories - Standard coverage #}
+{% if story.headline %}
+{{ story.headline }}.
+{% elif loop.index <= headlines | length %}
+{{ headlines[loop.index - 1] }}.
+{% else %}
+Turning to our next story.
+{% endif %}
+
+{{ story.body | default("[STORY CONTENT - Cover the key facts: who, what, when, where, why.]") }}
+
+{% if story.quote %}
+{{ story.quote_attribution | default("Sources") }} report: "{{ story.quote }}"
+{% endif %}
+
+{% if story.context %}
+{{ story.context }}
+{% endif %}
+
+{% endif %}
+
+{% if story.update and not loop.last %}
+We'll continue to monitor this story and bring you updates as they develop.
+{% endif %}
+
+{% endfor %}
+
+{# ============================================================================ #}
+{# ADDITIONAL SEGMENTS (Weather, Markets, etc. - Optional) #}
+{# ============================================================================ #}
+
+{% if weather %}
+[WEATHER]
+
+{{ anchor_name }}:
+Now for a quick look at the weather. {{ weather }}
+{% endif %}
+
+{% if markets %}
+[MARKETS UPDATE]
+
+{{ anchor_name }}:
+In the markets today: {{ markets }}
+{% endif %}
+
+{% if sports %}
+[SPORTS BRIEF]
+
+{{ anchor_name }}:
+In sports: {{ sports }}
+{% endif %}
+
+{# ============================================================================ #}
+{# SIGN-OFF (Approximately 15-30 seconds) #}
+{# ============================================================================ #}
+
+[SIGN-OFF]
+
+{{ anchor_name }}:
+That's your news brief for {% if date %}{{ date }}{% else %}today{% endif %}.
+
+{% if upcoming %}
+Coming up next: {{ upcoming }}
+{% endif %}
+
+For more on these stories and the latest updates, visit our website or follow us on social media.
+
+I'm {{ anchor_name }}. Thank you for joining us.
+
+{# ============================================================================ #}
+{# BUMPER/OUTRO MUSIC CUE #}
+{# ============================================================================ #}
+
+[MUSIC: NEWS OUTRO THEME]
+
+{# ============================================================================ #}
+{# END OF SCRIPT #}
+{# ============================================================================ #}

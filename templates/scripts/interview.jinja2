@@ -1,0 +1,148 @@
+{# Interview Script Template #}
+{# Variables: topic, host_name, expert_name, key_questions, duration_minutes #}
+
+{# ============================================================================ #}
+{# INTRO (Approximately 1-2 minutes) #}
+{# ============================================================================ #}
+
+[INTRO]
+
+{{ host_name }}:
+Welcome to today's episode. I'm {{ host_name }}, and I'm thrilled to be here because we have an incredible guest joining us today.
+
+We're going to be exploring {{ topic }}, a subject that I know many of you have been asking about. And to help us dive deep into this, I couldn't think of anyone better than {{ expert_name }}.
+
+{% if duration_minutes %}
+Over the next {{ duration_minutes }} minutes, we're going to unpack everything you need to know about {{ topic }}, and I promise you'll walk away with actionable insights.
+{% else %}
+By the end of our conversation, you'll have a comprehensive understanding of {{ topic }} and practical takeaways you can apply immediately.
+{% endif %}
+
+So without further ado, let's bring in our guest.
+
+{# ============================================================================ #}
+{# GUEST INTRODUCTION (Approximately 2-3 minutes) #}
+{# ============================================================================ #}
+
+[GUEST INTRODUCTION]
+
+{{ host_name }}:
+{{ expert_name }}, thank you so much for being here today. It's an honor to have you on the show.
+
+{{ expert_name }}:
+Thanks for having me, {{ host_name }}! I'm really excited to be here and to talk about {{ topic }}. It's something I'm truly passionate about.
+
+{{ host_name }}:
+Before we jump into the meat of our discussion, I'd love for our listeners to get to know you a bit better. Can you tell us a little about your background and how you came to be an expert in {{ topic }}?
+
+{{ expert_name }}:
+Absolutely. Well, my journey started [EXPERT SHARES THEIR BACKGROUND STORY].
+
+Over the years, I've [EXPERT'S ACCOMPLISHMENTS AND EXPERIENCE]. What really drives me is [EXPERT'S MOTIVATION AND PASSION].
+
+{{ host_name }}:
+That's fascinating. It's clear that you've put in the work to really understand this space. And that's exactly why I wanted to have you on to discuss {{ topic }}.
+
+{# ============================================================================ #}
+{# Q&A SECTIONS (Main interview content) #}
+{# ============================================================================ #}
+
+{% for question in key_questions %}
+[QUESTION {{ loop.index }}]
+
+{{ host_name }}:
+{% if loop.index == 1 %}
+Let's start with something foundational. {{ question }}
+{% elif loop.index == key_questions | length %}
+This has been such an insightful conversation. I have one final question for you: {{ question }}
+{% else %}
+That's really insightful. Building on that, I'm curious: {{ question }}
+{% endif %}
+
+{{ expert_name }}:
+That's a great question. [EXPERT'S RESPONSE TO: {{ question }}]
+
+The key thing to understand here is [KEY INSIGHT].
+
+Let me give you an example to illustrate this: [CONCRETE EXAMPLE].
+
+{% if loop.index < key_questions | length %}
+{{ host_name }}:
+That's really valuable. I think a lot of our listeners are going to find that helpful.
+
+{% if loop.index < key_questions | length - 1 %}
+[Optional follow-up or transition comment before next question]
+{% endif %}
+{% endif %}
+
+{% endfor %}
+
+{# ============================================================================ #}
+{# RAPID FIRE / LIGHTNING ROUND (Optional) #}
+{# ============================================================================ #}
+
+[LIGHTNING ROUND]
+
+{{ host_name }}:
+Alright, {{ expert_name }}, before we wrap up, I'd love to do a quick lightning round. Short questions, quick answers. Ready?
+
+{{ expert_name }}:
+Let's do it!
+
+{{ host_name }}:
+First, what's one common misconception about {{ topic }} that you'd like to clear up?
+
+{{ expert_name }}:
+[QUICK ANSWER]
+
+{{ host_name }}:
+What's one resource you'd recommend for someone who wants to learn more?
+
+{{ expert_name }}:
+[QUICK ANSWER - book, course, website, etc.]
+
+{{ host_name }}:
+And finally, what's one piece of advice you'd give to someone just starting out in this area?
+
+{{ expert_name }}:
+[QUICK ADVICE]
+
+{# ============================================================================ #}
+{# WRAP-UP (Approximately 2-3 minutes) #}
+{# ============================================================================ #}
+
+[WRAP-UP]
+
+{{ host_name }}:
+{{ expert_name }}, this has been such an enlightening conversation. Thank you for sharing your expertise with us today.
+
+Before we let you go, where can our listeners find you and follow your work?
+
+{{ expert_name }}:
+Thanks, {{ host_name }}! People can find me at [WEBSITE/SOCIAL MEDIA]. I'm also [OTHER WAYS TO CONNECT].
+
+And if anyone has questions about {{ topic }}, feel free to reach out. I always love connecting with people who are interested in this space.
+
+{{ host_name }}:
+Fantastic. We'll make sure to include all those links in our show notes.
+
+[TURNING TO AUDIENCE]
+
+{{ host_name }}:
+To everyone listening, thank you for spending your time with us today. I hope this conversation about {{ topic }} has given you some valuable insights and new perspectives.
+
+If you enjoyed this episode, please subscribe, leave a review, and share it with someone who might benefit. Your support helps us bring more amazing guests like {{ expert_name }} to the show.
+
+As always, you can find the show notes, transcript, and additional resources on our website.
+
+{{ expert_name }}, once again, thank you for being here.
+
+{{ expert_name }}:
+It was my pleasure, {{ host_name }}. Thanks for having me!
+
+{{ host_name }}:
+And to our listeners, I'm {{ host_name }}. Until next time, keep learning, keep growing, and we'll catch you on the next episode.
+
+{# ============================================================================ #}
+{# END OF SCRIPT #}
+{# ============================================================================ #}

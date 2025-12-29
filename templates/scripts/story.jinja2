@@ -1,0 +1,233 @@
+{# Story/Narrative Script Template #}
+{# Variables: title, narrator_name, story_content, chapters #}
+
+{# ============================================================================ #}
+{# OPENING HOOK (Approximately 1 minute) #}
+{# ============================================================================ #}
+
+[OPENING HOOK]
+
+[MUSIC: ATMOSPHERIC INTRO - FADE IN]
+
+{{ narrator_name }}:
+{% if story_content and story_content.hook %}
+{{ story_content.hook }}
+{% else %}
+In a world where nothing is quite as it seems... where every shadow holds a secret, and every whisper carries weight...
+
+One story rises above the rest. A story that will challenge everything you thought you knew.
+
+This is {{ title }}.
+{% endif %}
+
+[MUSIC: TRANSITION]
+
+{# ============================================================================ #}
+{# TITLE CARD / STORY INTRODUCTION #}
+{# ============================================================================ #}
+
+[TITLE CARD]
+
+{{ narrator_name }}:
+{{ title }}.
+{% if story_content and story_content.subtitle %}
+{{ story_content.subtitle }}
+{% endif %}
+
+[MUSIC: FADE TO AMBIENT]
+
+{% if story_content and story_content.prologue %}
+[PROLOGUE]
+
+{{ narrator_name }}:
+{{ story_content.prologue }}
+
+{% endif %}
+
+{# ============================================================================ #}
+{# CHAPTERS / STORY SECTIONS #}
+{# ============================================================================ #}
+
+{% if chapters %}
+{% for chapter in chapters %}
+{# ---------------------------------------------------------------- #}
+[CHAPTER {{ loop.index }}{% if chapter.title %}: {{ chapter.title | upper }}{% endif %}]
+{# ---------------------------------------------------------------- #}
+
+{% if loop.index == 1 %}
+{# First Chapter - Setting the scene, introducing characters #}
+
+[MUSIC: SCENE SETTING]
+
+{{ narrator_name }}:
+{% if chapter.setting %}
+{{ chapter.setting }}
+{% else %}
+Our story begins in a place unlike any other. A place where [SETTING DESCRIPTION].
+{% endif %}
+
+{% if chapter.content %}
+{{ chapter.content }}
+{% else %}
+[CHAPTER CONTENT - Establish the world, introduce the protagonist, set the stakes]
+{% endif %}
+
+{% if chapter.character_intro %}
+{{ chapter.character_intro }}
+{% endif %}
+
+{% elif loop.index == chapters | length %}
+{# Final Chapter - Resolution #}
+
+[MUSIC: CLIMAX BUILDING]
+
+{{ narrator_name }}:
+{% if chapter.content %}
+{{ chapter.content }}
+{% else %}
+And so, at last, we come to the end of our tale.
+
+[RESOLUTION CONTENT - How does the story conclude? What has changed? What lessons were learned?]
+{% endif %}
+
+{% if chapter.closing %}
+{{ chapter.closing }}
+{% endif %}
+
+{% else %}
+{# Middle Chapters - Rising action, conflict development #}
+
+{% if loop.index % 3 == 0 %}
+[MUSIC: TENSION]
+{% elif loop.index % 3 == 1 %}
+[MUSIC: PROGRESSION]
+{% else %}
+[MUSIC: ATMOSPHERIC]
+{% endif %}
+
+{{ narrator_name }}:
+{% if chapter.content %}
+{{ chapter.content }}
+{% else %}
+[CHAPTER {{ loop.index }} CONTENT - Continue building the story, develop characters, raise stakes]
+{% endif %}
+
+{% if chapter.cliffhanger and not loop.last %}
+{% if chapter.cliffhanger == true %}
+But little did they know... what was about to happen next would change everything.
+{% else %}
+{{ chapter.cliffhanger }}
+{% endif %}
+{% endif %}
+
+{% endif %}
+
+{% if not loop.last %}
+[PAUSE - BEAT]
+{% endif %}
+
+{% endfor %}
+
+{% else %}
+{# No chapters defined - Use story_content with standard structure #}
+
+{# ============================================================================ #}
+{# RISING ACTION #}
+{# ============================================================================ #}
+
+[RISING ACTION]
+
+[MUSIC: BUILDING MOMENTUM]
+
+{{ narrator_name }}:
+{% if story_content and story_content.rising_action %}
+{{ story_content.rising_action }}
+{% else %}
+Our protagonist faced a choice. A choice that would define everything that followed.
+
+[RISING ACTION CONTENT - Events that escalate the tension and move toward the climax]
+
+The path ahead was uncertain, but one thing was clear: there was no turning back now.
+{% endif %}
+
+{# ============================================================================ #}
+{# CLIMAX #}
+{# ============================================================================ #}
+
+[CLIMAX]
+
+[MUSIC: DRAMATIC PEAK]
+
+{{ narrator_name }}:
+{% if story_content and story_content.climax %}
+{{ story_content.climax }}
+{% else %}
+And then, in that critical moment...
+
+[CLIMAX CONTENT - The peak of the story, the major confrontation or revelation]
+
+Everything changed.
+{% endif %}
+
+{# ============================================================================ #}
+{# RESOLUTION #}
+{# ============================================================================ #}
+
+[RESOLUTION]
+
+[MUSIC: REFLECTIVE]
+
+{{ narrator_name }}:
+{% if story_content and story_content.resolution %}
+{{ story_content.resolution }}
+{% else %}
+When the dust settled, when the echoes faded...
+
+[RESOLUTION CONTENT - How does the story conclude? What has changed?]
+
+And though this chapter had ended, some stories... some stories never truly end.
+{% endif %}
+
+{% endif %}
+
+{# ============================================================================ #}
+{# EPILOGUE (Optional) #}
+{# ============================================================================ #}
+
+{% if story_content and story_content.epilogue %}
+[EPILOGUE]
+
+[MUSIC: GENTLE FADE]
+
+{{ narrator_name }}:
+{{ story_content.epilogue }}
+{% endif %}
+
+{# ============================================================================ #}
+{# CLOSING / CREDITS #}
+{# ============================================================================ #}
+
+[CLOSING]
+
+[MUSIC: CLOSING THEME]
+
+{{ narrator_name }}:
+You have been listening to {{ title }}.
+
+{% if story_content and story_content.credits %}
+{{ story_content.credits }}
+{% else %}
+Narrated by {{ narrator_name }}.
+
+Thank you for joining us on this journey. If you enjoyed this story, please subscribe and share it with others who love a good tale.
+
+May your own story be filled with wonder and adventure.
+{% endif %}
+
+Until next time... stay curious, stay brave, and never stop imagining.
+
+[MUSIC: FADE OUT]
+
+{# ============================================================================ #}
+{# END OF SCRIPT #}
+{# ============================================================================ #}
